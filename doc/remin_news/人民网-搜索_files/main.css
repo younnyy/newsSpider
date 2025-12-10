@@ -1,0 +1,737 @@
+@charset "utf-8";
+.page-enter-active,
+.page-leave-active {
+  transition: opacity 0.2s;
+}
+
+.page-enter,
+.page-leave-active {
+  opacity: 0;
+}
+
+html,
+body {
+  box-sizing: border-box;
+  min-height: 100vh;
+  padding: 0;
+  margin: 0;
+  /* overflow-x: hidden; */
+  font-size: 14px;
+  color: #333;
+  font-family: "Arial Normal", "Arial";
+}
+
+html {
+  /* background: #f6f6f6; */
+}
+
+body {
+  background: #fff;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+hr,
+p,
+blockquote,
+dl,
+dt,
+dd,
+ul,
+ol,
+li,
+pre,
+form,
+button,
+input,
+textarea,
+th,
+td {
+  margin: 0;
+  padding: 0;
+}
+
+a:link,
+a:visited {
+  text-decoration: none;
+}
+
+img {
+  border: none;
+}
+
+ol,
+ul,
+li {
+  list-style: none;
+}
+
+em,
+i {
+  font-style: normal;
+}
+
+.clear:after {
+  display: block;
+  content: ".";
+  height: 0;
+  clear: both;
+  visibility: hidden;
+}
+
+.fl {
+  float: left;
+}
+
+.fr {
+  float: right;
+}
+
+.tc {
+  text-align: center;
+}
+
+.w1000 {
+  width: 1000px !important;
+}
+
+/* #rmw-search{
+	width: 1280px;
+	margin: 0 auto;
+} */
+
+/*首页*/
+
+.header-container {
+  padding-top: 15px;
+  height: 30px;
+  font-size: 14px;
+  margin-bottom: 58px;
+  position: relative;
+}
+
+.nav-menu {
+  float: left;
+  width: 500px;
+  height: 30px;
+  padding-left: 10px;
+}
+
+.nav-menu a {
+  float: left;
+  color: #333;
+  margin: 0px 11px;
+  text-decoration: none;
+}
+
+.nav-menu a:hover {
+  color: #d23939;
+}
+
+.search-container {
+  width: 830px;
+  height: 60px;
+  overflow: visible;
+  position: relative;
+}
+
+.search-container.search-long {
+  width: 860px;
+}
+
+.sh-inpt {
+  box-sizing: border-box;
+  float: left;
+  width: 670px;
+  height: 60px;
+  border: 1px solid #666;
+  border-right: none;
+  border-radius: 4px 0px 0px 4px;
+  overflow: hidden;
+}
+
+.search-long .sh-inpt {
+  width: 700px;
+}
+
+.sh-inpt input {
+  /* width: 668px; */
+  width: 100%;
+  height: 58px;
+  border: none;
+  outline: none;
+  text-indent: 10px;
+  font-size: 16px;
+  color: #212121;
+}
+
+.search-long .sh-inpt input {
+  /* width: 698px; */
+}
+
+.inpt-focus .sh-inpt {
+  border-radius: 4px 0px 0px 4px;
+  /* border: 1px solid  #D23939; */
+}
+
+.sh-btn {
+  float: left;
+  width: 160px;
+  height: 60px;
+  font-family: "黑体 Regular", "黑体";
+  font-size: 24px;
+  border-bottom-right-radius: 4px;
+  border-top-right-radius: 4px;
+  background: #d23939;
+  line-height: 60px;
+  text-align: center;
+  color: #fff;
+  cursor: pointer;
+}
+
+.sh-btn:hover {
+  background: #d23939;
+}
+.Ai-btn {
+  width: 158px;
+  height: 60px;
+  font-family: "黑体 Regular", "黑体";
+  font-size: 24px;
+  border-bottom-right-radius: 4px;
+  border-top-right-radius: 4px;
+  background: #d23939;
+  line-height: 60px;
+  text-align: center;
+  color: #fff;
+  cursor: pointer;
+  position: absolute;
+  right: -170px;
+  top: 0px;
+  background: #d23939 url(./img/beta32.png) no-repeat right top;
+}
+
+.sh-sug {
+  box-sizing: border-box;
+  width: 670px;
+  height: auto;
+  position: absolute;
+  display: none;
+  left: 0px;
+  top: 60px;
+  background: #ffffff;
+  z-index: 999;
+  box-shadow: 0px 7px 16px 2px rgba(0, 0, 0, 0.05);
+  border-radius: 0px 0px 4px 4px;
+  border: 1px solid #c9c9c9;
+}
+
+.search-long .sh-sug {
+  width: 700px;
+}
+
+.inpt-focus .sh-sug {
+  display: block;
+}
+
+.sh-sug ul {
+  margin: 7px 14px 0;
+}
+
+.sh-sug ul li {
+  line-height: 20px;
+  color: #212121;
+  font-size: 14px;
+  cursor: pointer;
+  margin-bottom: 12px;
+}
+
+.sh-sug ul li:hover {
+  color: #d23939;
+}
+
+.sh-sug .clearHistory {
+  height: 20px;
+  line-height: 20px;
+  text-align: right;
+  color: #666;
+  padding: 0px 10px 6px;
+}
+
+.sh-sug .clearHistory i {
+  cursor: pointer;
+}
+
+.sh-sug .clearHistory i:hover {
+  color: #d23939;
+}
+
+.hotlist {
+  margin: 0 auto;
+  width: 830px;
+  min-height: 200px;
+}
+
+.hotlist ul li {
+  float: left;
+  box-sizing: border-box;
+  height: 34px;
+  line-height: 34px;
+  list-style: inside;
+  padding-left: 3px;
+  list-style: none;
+}
+
+.hotlist ul li a {
+  color: #333;
+}
+
+.hotlist ul li a:hover {
+  color: #d23939;
+  cursor: pointer;
+}
+
+/*详情-公共头部*/
+
+.module-common {
+  background: #fff;
+  box-sizing: border-box;
+}
+
+.module-common .sh-logo {
+  box-sizing: border-box;
+  height: 230px;
+  padding-top: 50px;
+}
+
+.sh-logo img {
+  display: block;
+  margin: 0px auto;
+  width: 310px;
+}
+
+.header-fixed {
+  box-sizing: border-box;
+  height: 320px;
+}
+
+.header-fixed .fixed-wrap {
+  box-sizing: border-box;
+  width: 100%;
+  /* position: fixed; */
+  /* top:0px; */
+  padding-bottom: 5px;
+  background: #fff;
+  z-index: 9999;
+}
+
+.header-fixed .fixed-wrap.shadow {
+  /* box-shadow: 0 2px 10px 0 rgba(0,0,0,.1); */
+}
+
+.header-fixed .fixed-inner {
+  width: 1280px;
+  margin: 0 auto;
+}
+
+.user-container {
+  padding-top: 15px;
+  position: relative;
+}
+
+.nav-container {
+  box-sizing: border-box;
+  width: 1280px;
+  margin: 0 auto;
+  margin-bottom: 28px;
+}
+
+.nav-container .type-wrapper {
+  box-sizing: border-box;
+  height: 35px;
+}
+
+.nav-container .type-wrapper span {
+  float: left;
+  box-sizing: border-box;
+  height: 35px;
+  font-size: 18px;
+  line-height: 36px;
+  border-bottom: 2px solid transparent;
+  /* padding-left: 20px; */
+  padding-left: 4px;
+  padding-right: 4px;
+  margin-right: 35px;
+  cursor: pointer;
+}
+
+.nav-container .type-wrapper span.active {
+  color: #d23939;
+  border-bottom: 2px solid #d23939;
+}
+
+/* .nav-container .type-wrapper span.icon-1{
+	background: url(./img/u189.png) no-repeat 2px 10px/15px auto ;
+}
+.nav-container .type-wrapper span.icon-2{
+	background: url(./img/u72.png) no-repeat left 8px/ 18px auto;
+}
+.nav-container .type-wrapper span.icon-3{
+	background: url(./img/u192.png) no-repeat left 10px/ 18px auto;
+}
+.nav-container .type-wrapper span.icon-4{
+	background: url(./img/u75.png) no-repeat left 9px/ 17px auto;
+}
+.nav-container .type-wrapper span.icon-5{
+	background: url(./img/u78.png) no-repeat left 9px/ 17px auto;
+}
+.nav-container .type-wrapper span.icon-6{
+	background: url(./img/u81.png) no-repeat left 10px/ 16px auto;
+} */
+
+.sort-wrap {
+  height: 20px;
+  width: 1280px;
+  margin: 0 auto;
+  clear: both;
+  overflow: hidden;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+.sort-box select {
+  color: #333;
+  font-size: 14px;
+  user-select: none;
+  -webkit-user-select: none;
+  outline: none;
+  border-color: #bbb;
+}
+
+.search-result-msg {
+  float: left;
+  box-sizing: border-box;
+  width: 780px;
+  color: #999;
+}
+
+.search-result-msg em {
+  font-style: normal;
+  display: inline-block;
+  max-width: 220px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sort-box {
+  float: left;
+  width: 148px;
+  height: 20px;
+}
+
+/*文章列表*/
+
+.main-container {
+  box-sizing: border-box;
+  width: 1280px;
+  min-height: calc(100vh - 292px);
+  margin: 0 auto;
+}
+
+.main-left {
+  float: left;
+  box-sizing: border-box;
+  width: 860px;
+  min-height: calc(100vh - 400px);
+}
+
+.main-left .list-wrapper ul li {
+  box-sizing: border-box;
+  height: 210px;
+  overflow: hidden;
+  padding-top: 21px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  position: relative;
+}
+
+.list-wrapper ul.article li.img-li .content {
+  position: relative;
+  height: 170px;
+  padding-left: 280px;
+}
+
+.list-wrapper ul.article li.img-li .cont-img {
+  position: absolute;
+  left: 0px;
+  top: 21px;
+  width: 255px;
+  height: 170px;
+  overflow: hidden;
+}
+
+.list-wrapper ul.article li.img-li .cont-img img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  margin-right: -50%;
+  transform: translate(-50%, -50%);
+  overflow: hidden;
+  max-width: 100%;
+  max-height: 100%;
+  text-indent: -9999px;
+}
+
+.list-wrapper ul .ttl {
+  height: 29px;
+  margin-bottom: 8px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.list-wrapper ul .ttl a {
+  font-size: 18px;
+  line-height: 28px;
+  color: #212121;
+}
+
+.list-wrapper ul .abs {
+  color: #333;
+  line-height: 24px;
+  margin-bottom: 22px;
+  height: 72px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+.list-wrapper ul .abs span {
+  color: #999999;
+}
+
+.list-wrapper ul em {
+  color: #d23939;
+}
+
+.list-wrapper ul.article .fot {
+  color: #999;
+  line-height: 22px;
+}
+
+.list-wrapper ul.article .fot a.tip-url {
+  float: left;
+  width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #999;
+}
+
+.list-wrapper ul.article .fot .tip-source {
+  float: left;
+  margin-right: 20px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #999;
+}
+
+.list-wrapper ul.article .fot .tip-icon {
+  float: left;
+  margin-top: 3px;
+  width: 9px;
+  height: 9px;
+  background: url(./img/u59.png) no-repeat center/9px;
+  cursor: pointer;
+}
+
+/*视频列表*/
+
+.list-wrapper ul.video .video-box {
+  float: left;
+  width: 255px;
+  height: 170px;
+  position: relative;
+  display: flex;
+  cursor: pointer;
+}
+
+.list-wrapper ul.video .video-box img {
+  width: 100%;
+  justify-content: center;
+  align-content: center;
+  overflow: hidden;
+}
+
+.list-wrapper ul.video .video-box .time_con {
+  position: absolute;
+  bottom: 6px;
+  right: 6px;
+  padding-left: 14px;
+  padding-right: 5px;
+  height: 21px;
+  line-height: 21px;
+  font-size: 13px;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.3) url(./img/play.png) no-repeat 5px center/10px
+    auto;
+  -webkit-border-radius: 2px;
+  border-radius: 2px;
+}
+
+.list-wrapper ul.video .content {
+  margin-left: 280px;
+  position: relative;
+  top: 3px;
+}
+
+.list-wrapper ul.video .content .abs {
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+.list-wrapper ul.video .fot {
+  float: left;
+  width: 300px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  color: #999;
+}
+
+/*侧边栏-热榜*/
+
+.main-right {
+  float: left;
+  width: 340px;
+  margin-left: 79px;
+  min-height: 400px;
+  margin-top: -38px;
+}
+
+.main-right .main-right-wrap .aside-common {
+  box-sizing: border-box;
+  padding: 12px 19px 24px 19px;
+  border: 1px solid rgba(201, 201, 201, 0.5);
+  border-radius: 4px;
+  margin-bottom: 20px;
+}
+
+.main-right .name {
+  height: 32px;
+  line-height: 28px;
+  color: #212121;
+  font-weight: 700;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.main-right .name:before {
+  content: " ";
+  display: block;
+  height: 1px;
+  width: 20px;
+  background: #c1c1c1;
+  position: absolute;
+  left: 0px;
+  top: 32px;
+}
+
+.main-right ul li {
+  /* border-bottom: 1px solid #f2f2f2; */
+  height: 24px;
+  line-height: 24px;
+  list-style: none;
+  margin-bottom: 10px;
+  color: #666;
+}
+
+.main-right a {
+  color: #666666;
+}
+
+.main-right a:hover {
+  text-decoration: underline;
+}
+
+/* .main-right ul li.new{
+	background: url(./img/u194.png) no-repeat 270px center/25px auto;
+}
+.main-right ul li.hot{
+	background: url(./img/u193.png) no-repeat 268px center/30px auto;
+} */
+
+/*图片*/
+
+#module-loadimg {
+  padding: 0px 20px;
+}
+
+/*分页*/
+
+.page-container {
+  min-width: 1280px;
+  height: 136px;
+  text-align: center;
+  /* background: rgba(245, 245, 246, 1); */
+}
+
+.page-container .page {
+  box-sizing: border-box;
+  display: inline-block;
+  /* margin: 0 auto; */
+  /* width: 1280px; */
+  height: 62px;
+  padding-top: 24px;
+}
+
+.page-container .page span {
+  float: left;
+  box-sizing: border-box;
+  min-width: 40px;
+  height: 38px;
+  padding: 0px 10px;
+  line-height: 38px;
+  text-align: center;
+  color: #d23939;
+  background: #fff;
+  border-radius: 3px;
+  margin: 0px 5px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.page-container .page span:hover,
+.page-container .page span.cur {
+  background: #d23939;
+  color: #fff;
+}
+
+.el-checkbox__input.is-checked .el-checkbox__inner,
+.el-checkbox__input.is-indeterminate .el-checkbox__inner {
+  background-color: #d23939 !important;
+  border-color: #d23939 !important;
+}
+
+.el-checkbox__input.is-checked + .el-checkbox__label {
+  color: #d23939 !important;
+}
+
+.el-checkbox__input.is-focus .el-checkbox__inner {
+  border-color: #d23939 !important;
+}
+
+.el-checkbox__inner:hover {
+  border-color: #d23939 !important;
+}

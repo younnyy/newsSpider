@@ -1,0 +1,12 @@
+var focusimg="http://www.people.com.cn/adv/pgg/people/2025/12/12002_1_17652410330802.jpg";
+var focuswords='\u5409\u52292025\u56fd\u9645\u6c7d\u8f66\u8bbe\u8ba1\u8bba\u575b\uff0c\u542f\u65b0\u4e2d\u56fd\u8bbe\u8ba1\u672a\u6765';
+var imgwidth=867;
+var imgheight=567;
+var url="http://pgg.people.com.cn/c?z=people&la=0&si=1&cg=1&c=9&ci=4351&or=8158&l=12002&bg=12002&b=12129&u=https://mp.weixin.qq.com/s/VPY2QKdpiHvJPqY9DAOXbA";
+var htmcode='';
+htmcode+='<div class="swiper-slide" style="width:867px; height:567px;">';
+if(url.length>7){htmcode+='<a href="http://pgg.people.com.cn/c?z=people&la=0&si=1&cg=1&c=9&ci=4351&or=8158&l=12002&bg=12002&b=12129&u=https://mp.weixin.qq.com/s/VPY2QKdpiHvJPqY9DAOXbA" target="_blank">';}
+else{htmcode+='<a href="javascript:void(0);" target="_self" style="cursor:default;">';}
+htmcode+='<img src="'+focusimg+'" width="'+imgwidth+'" height="'+imgheight+'" class="bannerimg" /><img src="http://www.people.com.cn/adv/pgg/people/2024/05/2338_1_17167726937522.png" class="jdflag" style="position:absolute;width:58px;height:45px;left:0;"><span>'+focuswords+'</span></a>';
+htmcode+='</div>';
+document.write(htmcode);
