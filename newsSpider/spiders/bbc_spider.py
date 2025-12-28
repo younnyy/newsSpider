@@ -5,6 +5,8 @@ from datetime import datetime
 from newsSpider.items import PeopleNewsItem
 from scrapy.exceptions import CloseSpider
 
+from scrapy import signals
+
 class BBCSearchSpider(scrapy.Spider):
     name = "bbc_search"
     allowed_domains = ["bbc.com", "bbc.co.uk"]
@@ -14,6 +16,18 @@ class BBCSearchSpider(scrapy.Spider):
         'COOKIES_ENABLED': True,
         'DOWNLOAD_DELAY': 2,
     }
+
+    @classmethod
+    def from_crawler(cls, crawler, *args, **kwargs):
+        spider = super(BBCSearchSpider, cls).from_crawler(crawler, *args, **kwargs)
+        crawler.signals.connect(spider.spider_closed, signal=signals.spider_closed)
+        return spider
+
+    def spider_closed(self, spider, reason):
+        stats = spider.crawler.stats.get_stats()
+        scraped_count = stats.get('item_scraped_count', 0)
+        spider.logger.info(f"Spider closed: {reason}")
+        spider.logger.info(f"Execution Summary: Total items successfully scraped: {scraped_count}")
 
     def __init__(self, *args, **kwargs):
         super(BBCSearchSpider, self).__init__(*args, **kwargs)

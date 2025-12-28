@@ -60,7 +60,7 @@ if not KEYWORDS:
 
 # 爬虫总抓取数量限制
 # 设置为 0 表示无限制
-MAX_TOTAL_ITEMS = 1000
+MAX_TOTAL_ITEMS = 5000
 
 # 相似度阈值（如果实现）或其他“微调”
 SIMILARITY_THRESHOLD = 0.9

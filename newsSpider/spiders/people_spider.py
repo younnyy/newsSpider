@@ -7,11 +7,25 @@ from newsSpider.items import PeopleNewsItem
 
 from scrapy.exceptions import CloseSpider
 
+from scrapy import signals
+
 class PeopleSearchSpider(scrapy.Spider):
     name = "people_search"
     allowed_domains = ["people.cn", "people.com.cn"]
     # 我们发现的搜索 API 接口
     api_url = "http://search.people.cn/search-platform/front/search"
+
+    @classmethod
+    def from_crawler(cls, crawler, *args, **kwargs):
+        spider = super(PeopleSearchSpider, cls).from_crawler(crawler, *args, **kwargs)
+        crawler.signals.connect(spider.spider_closed, signal=signals.spider_closed)
+        return spider
+
+    def spider_closed(self, spider, reason):
+        stats = spider.crawler.stats.get_stats()
+        scraped_count = stats.get('item_scraped_count', 0)
+        spider.logger.info(f"Spider closed: {reason}")
+        spider.logger.info(f"Execution Summary: Total items successfully scraped: {scraped_count}")
 
     def __init__(self, *args, **kwargs):
         super(PeopleSearchSpider, self).__init__(*args, **kwargs)
